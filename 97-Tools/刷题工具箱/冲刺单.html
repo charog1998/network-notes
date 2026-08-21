@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>冲刺单 · 网络基础示例题库</title>
+<style>
+:root{--paper:#ECEDE8;--ink:#2E3138;--red:#C8493F;--green:#4A7C4F;--line:#D6D7CE;--ink2:#6A6E72;--gold:#B07D2B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#D8D9D1;color:var(--ink);
+  font-family:"宋体","SimSun",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{max-width:860px;margin:24px auto;background:var(--paper);padding:30px 36px 44px;
+  box-shadow:0 2px 14px rgba(46,49,56,.18)}
+header{border-bottom:2px solid var(--ink);padding-bottom:12px}
+h1{margin:0;font-size:23px;letter-spacing:.06em}
+h1 .sub{font-size:12.5px;color:var(--ink2);letter-spacing:.25em;margin-left:10px;font-weight:normal}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.meta span{font-size:12px;border:1px solid var(--line);padding:3px 9px;background:#F4F5EF}
+.meta .r{color:var(--red);border-color:var(--red)}
+.meta .g{color:var(--green);border-color:var(--green)}
+.bar{height:9px;background:#DEDFD7;border:1px solid var(--line);margin-top:11px;display:flex}
+.bar i{display:block;height:100%}
+.bar .ok{background:var(--green)}.bar .no{background:var(--red);opacity:.75}
+.bar .un{background:#C9CAC2}
+.barnote{font-size:11px;color:var(--ink2);margin-top:4px;font-family:"楷体","KaiTi",serif}
+.tips{margin:13px 0 2px;font-family:"楷体","KaiTi",serif;font-size:13px;color:var(--ink2);
+  border-left:3px solid var(--red);padding-left:10px;line-height:1.85}
+.tips b{color:var(--red)}
+.tools{position:sticky;top:0;z-index:20;background:var(--paper);padding:9px 0 8px;
+  border-bottom:1px solid var(--line);margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12.5px;border:1px solid var(--line);background:#F4F5EF;padding:4px 11px;
+  cursor:pointer;user-select:none;border-radius:2px;line-height:1.4}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.red.on{background:var(--red);border-color:var(--red)}
+.chip b{font-weight:normal;opacity:.65;margin-left:3px;font-size:11px}
+.spacer{flex:1}
+#hits{font-size:11.5px;color:var(--ink2);font-family:"楷体","KaiTi",serif}
+section{margin-top:20px}
+.tag{display:flex;align-items:baseline;gap:9px;border-bottom:1px dashed var(--line);
+  padding-bottom:5px;margin-bottom:6px;flex-wrap:wrap}
+.tag .name{font-size:17px;font-weight:bold;letter-spacing:.05em}
+.tag .wt{font-size:11px;color:var(--red);border:1px solid var(--red);padding:0 6px;border-radius:8px}
+.tag .cnt{font-size:11px;color:var(--ink2)}
+.row{display:flex;gap:9px;align-items:baseline;padding:6px 6px;font-size:13.5px;
+  border-bottom:1px dotted #E0E1D9;line-height:1.55;break-inside:avoid;cursor:pointer}
+.row:hover{background:#F2F3EC}
+.row.wrong{background:#F7EAE7;box-shadow:inset 3px 0 0 var(--red)}
+.row.undone{background:#F3F1E6;box-shadow:inset 3px 0 0 var(--gold)}
+.ans{flex:0 0 42px;text-align:center;font-weight:bold;border:1.5px solid var(--ink);
+  padding:1px 0;border-radius:3px;font-size:12.5px;background:#F7F8F2}
+.ans.multi{border-color:var(--red);color:var(--red);background:#F9EEE9}
+.q{flex:0 0 41%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b{flex:1;font-family:"楷体","KaiTi",serif;color:var(--ink2);font-size:12.5px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.err .b{color:var(--red)}
+.flags{flex:0 0 auto;font-size:10.5px}
+.f{display:inline-block;padding:0 4px;margin-right:3px;border-radius:2px;border:1px solid}
+.f.w{color:#fff;background:var(--red);border-color:var(--red)}
+.f.u{color:#fff;background:var(--gold);border-color:var(--gold)}
+.f.e{color:var(--red);border-color:var(--red);background:#F9EEE9}
+footer{margin-top:24px;font-size:11.5px;color:var(--ink2);text-align:right;
+  font-family:"楷体","KaiTi",serif;line-height:1.9}
+.empty{font-family:"楷体","KaiTi",serif;color:var(--ink2);font-size:13px;padding:20px 4px}
+.modal{position:fixed;inset:0;background:rgba(30,32,36,.5);display:flex;
+  align-items:flex-start;justify-content:center;padding:30px 14px;z-index:99}
+.modal[hidden]{display:none}
+.m-card{background:var(--paper);max-width:660px;width:100%;padding:20px 24px 16px;
+  box-shadow:0 6px 30px rgba(0,0,0,.35);max-height:88vh;overflow:auto}
+.m-head{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink2);
+  border-bottom:1px solid var(--line);padding-bottom:8px;flex-wrap:wrap}
+.m-ans{color:var(--red);border:1px solid var(--red);padding:0 7px;border-radius:8px;font-weight:bold;font-size:12.5px}
+#m-close{margin-left:auto;border:none;background:none;font-size:20px;color:var(--ink2);cursor:pointer;padding:0 4px}
+.m-q{font-size:15.5px;line-height:1.7;margin:12px 0}
+.m-opt{display:flex;gap:8px;align-items:baseline;padding:6px 8px;margin:4px 0;
+  border:1px solid var(--line);border-radius:3px;font-size:13.5px;line-height:1.55}
+.m-opt.ok{border-color:var(--green);background:#EEF3EA;color:#2F5D38}
+.m-let{flex:0 0 18px;text-align:center;background:var(--ink);color:var(--paper);
+  border-radius:2px;font-size:12px;font-weight:bold}
+.m-opt.ok .m-let{background:var(--green);color:#fff}
+.m-a{font-family:"楷体","KaiTi",serif;font-size:13.5px;color:var(--ink2);white-space:pre-wrap;
+  line-height:1.85;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.m-a.warn{color:var(--red)}
+.m-nav{display:flex;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;align-items:center}
+.m-nav button{font-family:inherit;font-size:13px;border:1px solid var(--line);background:#F4F5EF;
+  color:var(--ink);padding:6px 14px;cursor:pointer;border-radius:2px}
+.m-nav button:disabled{opacity:.4}
+.m-nav .pos{margin-left:auto;font-size:11.5px;color:var(--ink2)}
+@media (max-width:640px){
+  body{background:var(--paper)}
+  .sheet{margin:0;padding:14px 13px 30px;box-shadow:none;max-width:none}
+  h1{font-size:19px}h1 .sub{display:block;margin:4px 0 0;letter-spacing:.15em}
+  .row{flex-wrap:wrap;gap:6px;padding:9px 4px}
+  .ans{flex:0 0 40px;order:1}.flags{order:2}
+  .q{flex:1 1 100%;order:3;white-space:normal;font-size:14px;line-height:1.5}
+  .b{flex:1 1 100%;order:4;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;
+     -webkit-box-orient:vertical;font-size:12.5px}
+  .modal{padding:0}.m-card{max-height:100vh;height:100%;padding:16px 15px 20px}
+  .tools{padding:8px 0;gap:5px}.chip{font-size:12px;padding:4px 9px}
+}
+@media print{body{background:#fff}
+  .sheet{margin:0;box-shadow:none;max-width:none;padding:12px 16px}
+  .tools{display:none}.row{break-inside:avoid}.modal{display:none!important}}
+</style></head><body><div class="sheet">
+<header>
+  <h1>冲刺单<span class="sub">网络基础示例题库</span></h1>
+  <div class="meta">
+    <span>已做 8/10</span><span class="g">答对 5</span>
+    <span class="g">正确率 62.5%</span><span class="r">错题 3</span>
+    <span class="r">其中多选 2</span><span>未做 2</span><span>生成 2026-08-21 16:53</span>
+  </div>
+  <div class="bar"><i class="ok" style="width:50.00%"></i><i class="no" style="width:30.00%"></i><i class="un" style="width:20.00%"></i></div>
+  <div class="barnote">绿=答对 5 · 红=答错 3 · 灰=未做 2（共 10 题）</div>
+  <div class="tips">考试：100 题 / 120 分钟 / 80 分及格。多选错选漏选整题 0 分，不确定也要蒙，不倒扣。 目标 <b>80 分</b>，当前正确率 <b>62.5%</b>，还差 17.5 个点。
+    红条是你做错的，按考点权重从高到低排——从上往下刷。多选是最容易整题丢分的，先啃
+    <b>多选错题 2 道</b>。点任意一行看完整题目+解析，弹窗里可用「上一条/下一条」连续刷。</div>
+</header>
+<div class="tools"><span class="chip red on" data-f="w">✗ 错题<b>3</b></span><span class="chip" data-f="m">多选错题<b>2</b></span><span class="chip" data-f="u">○ 未做<b>2</b></span><span class="chip" data-f="a">全部<b>10</b></span><span class="spacer"></span><span id="hits"></span></div>
+<div id="list"></div>
+<footer>✗ = 做错过 · ○ = 从未做过 · ⚠ = 解析里标了勘误/存疑<br>数据: demo_progress_20260821.json + 题库.json</footer>
+</div>
+<div class="modal" id="modal" hidden><div class="m-card">
+  <div class="m-head"><span class="m-ans" id="m-ans"></span><span id="m-tag"></span>
+    <span id="m-flag"></span><button id="m-close">✕</button></div>
+  <div class="m-q" id="m-q"></div><div id="m-opts"></div>
+  <div class="m-a" id="m-a"></div>
+  <div class="m-nav"><button id="m-prev">← 上一条</button><button id="m-next">下一条 →</button>
+    <span class="pos" id="m-pos"></span></div>
+</div></div>
+<script>
+const D = {"items":[{"id":"D003","q":"下列哪些属于私有 IP 地址段？（多选）","o":{"A":"10.0.0.0/8","B":"172.16.0.0/12","C":"192.168.0.0/16","D":"8.8.8.8/32"},"a":"ABC","x":"答案 ABC。RFC1918 定义了三段私有地址：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。8.8.8.8 是 Google 的公网 DNS，属于公网地址。","b":"RFC1918 定义了三段私有地址：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。8.8.8.8 是 Google 的公网 DNS，属于公网地址。","t":["网络基础","IP地址"],"p":"网络基础","m":1,"w":1,"u":0,"e":0},{"id":"D007","q":"下列关于 HTTPS 的说法，哪些是正确的？（多选）","o":{"A":"默认端口是 443","B":"使用 TLS 对传输内容加密","C":"能防止中间人窃听","D":"能保证服务器上的数据不被拖库"},"a":"ABC","x":"答案 ABC。HTTPS = HTTP over TLS，默认 443，加密传输内容，可防窃听和篡改。但它只保护「传输过程」，服务器自身被入侵拖库跟 HTTPS 无关，所以 D 错。","b":"HTTPS = HTTP over TLS，默认 443，加密传输内容，可防窃听和篡改。但它只保护「传输过程」，服务器自身被入侵拖库跟 HTTPS 无关，所以 D 错。","t":["网络基础","HTTP"],"p":"网络基础","m":1,"w":1,"u":0,"e":0},{"id":"D002","q":"HTTP 状态码 404 表示什么？","o":{"A":"服务器内部错误","B":"请求的资源不存在","C":"重定向","D":"无权限访问"},"a":"B","x":"答案 B。404 Not Found = 资源不存在。500 是服务器内部错误，301/302 是重定向，403 是无权限。","b":"404 Not Found = 资源不存在。500 是服务器内部错误，301/302 是重定向，403 是无权限。","t":["网络基础","HTTP"],"p":"网络基础","m":0,"w":1,"u":0,"e":0},{"id":"D001","q":"OSI 七层模型中，负责端到端可靠传输的是哪一层？","o":{"A":"网络层","B":"传输层","C":"会话层","D":"数据链路层"},"a":"B","x":"答案 B。传输层（TCP）负责端到端的可靠传输：分段、确认、重传、流控。网络层（IP）只管路由和尽力而为的投递；数据链路层管相邻节点之间的帧传输。","b":"传输层（TCP）负责端到端的可靠传输：分段、确认、重传、流控。网络层（IP）只管路由和尽力而为的投递；数据链路层管相邻节点之间的帧传输。","t":["网络基础"],"p":"网络基础","m":0,"w":0,"u":0,"e":0},{"id":"D004","q":"TCP 三次握手的第二步，服务端发送的报文包含哪些标志位？","o":{"A":"只有 SYN","B":"只有 ACK","C":"SYN + ACK","D":"FIN + ACK"},"a":"C","x":"答案 C。三次握手：客户端发 SYN → 服务端回 SYN+ACK → 客户端再回 ACK。第二步必须同时确认对方的 SYN 并发起自己方向的连接，所以是 SYN+ACK。","b":"三次握手：客户端发 SYN → 服务端回 SYN+ACK → 客户端再回 ACK。第二步必须同时确认对方的 SYN 并发起自己方向的连接，所以是 SYN+ACK。","t":["网络基础","TCP"],"p":"网络基础","m":0,"w":0,"u":0,"e":0},{"id":"D005","q":"子网掩码 255.255.255.0 对应的 CIDR 前缀长度是？","o":{"A":"/16","B":"/24","C":"/8","D":"/32"},"a":"B","x":"答案 B。255.255.255.0 = 24 个 1，即 /24，可用主机地址 254 个（256 减去网络地址和广播地址）。","b":"255.255.255.0 = 24 个 1，即 /24，可用主机地址 254 个（256 减去网络地址和广播地址）。","t":["网络基础","IP地址"],"p":"网络基础","m":0,"w":0,"u":0,"e":0},{"id":"D006","q":"DNS 查询默认使用哪个端口？","o":{"A":"TCP 80","B":"UDP 53","C":"TCP 443","D":"UDP 123"},"a":"B","x":"答案 B。DNS 查询默认走 UDP 53；当响应超过 512 字节或做区域传送（AXFR）时会改用 TCP 53。UDP 123 是 NTP，TCP 443 是 HTTPS。","b":"DNS 查询默认走 UDP 53；当响应超过 512 字节或做区域传送（AXFR）时会改用 TCP 53。UDP 123 是 NTP，TCP 443 是 HTTPS。","t":["网络基础","DNS"],"p":"网络基础","m":0,"w":0,"u":0,"e":0},{"id":"D008","q":"ping 命令使用的是什么协议？","o":{"A":"TCP","B":"UDP","C":"ICMP","D":"ARP"},"a":"C","x":"答案 C。ping 发送 ICMP Echo Request 并等待 Echo Reply，用来测试连通性和往返时延。ARP 是用来把 IP 解析成 MAC 地址的。","b":"ping 发送 ICMP Echo Request 并等待 Echo Reply，用来测试连通性和往返时延。ARP 是用来把 IP 解析成 MAC 地址的。","t":["网络基础"],"p":"网络基础","m":0,"w":0,"u":0,"e":0},{"id":"D010","q":"关于 CDN 的作用，下列哪些说法正确？（多选）","o":{"A":"把静态内容缓存到离用户更近的边缘节点","B":"降低源站带宽压力","C":"能加速动态计算逻辑本身的执行速度","D":"可以缓解部分流量型攻击"},"a":"ABD","x":"答案 ABD。CDN 通过边缘节点缓存静态资源来降低时延和源站压力，分布式节点也能分摊部分攻击流量。但 CDN 不改变源站的计算速度，动态请求仍要回源计算，所以 C 错。","b":"CDN 通过边缘节点缓存静态资源来降低时延和源站压力，分布式节点也能分摊部分攻击流量。但 CDN 不改变源站的计算速度，动态请求仍要回源计算，所以 C 错。","t":["CDN"],"p":"CDN","m":1,"w":0,"u":1,"e":0},{"id":"D009","q":"负载均衡的四层（L4）和七层（L7）转发，主要区别是什么？","o":{"A":"四层更快但看不懂 HTTP 内容","B":"七层不能做健康检查","C":"四层只能转发 UDP","D":"七层不支持 HTTPS"},"a":"A","x":"答案 A。四层基于 IP+端口转发（TCP/UDP），性能高但不解析应用层内容；七层能解析 HTTP 头，可按域名/路径/Cookie 做路由，代价是开销更大。B、C、D 都是错误描述。","b":"四层基于 IP+端口转发（TCP/UDP），性能高但不解析应用层内容；七层能解析 HTTP 头，可按域名/路径/Cookie 做路由，代价是开销更大。B、C、D 都是错误描述。","t":["负载均衡"],"p":"负载均衡","m":0,"w":0,"u":1,"e":0}],"tags":[{"n":"网络基础","w":30,"c":8,"x":3},{"n":"CDN","w":10,"c":1,"x":0},{"n":"负载均衡","w":10,"c":1,"x":0}]};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let filter = 'w', view = [];
+function match(i){
+  if (filter === 'a') return true;
+  if (filter === 'm') return i.w && i.m;
+  return i[filter] === 1;
+}
+function render(){
+  view = D.items.filter(match);
+  const byTag = {};
+  view.forEach(i => (byTag[i.p] = byTag[i.p] || []).push(i));
+  let h = '';
+  D.tags.forEach(t => {
+    const arr = byTag[t.n]; if (!arr || !arr.length) return;
+    h += '<section><div class="tag"><span class="name">' + esc(t.n) + '</span>' +
+         (t.w ? '<span class="wt">' + t.w + '%</span>' : '') +
+         '<span class="cnt">' + arr.length + ' 条' + (t.x ? ' · 错 ' + t.x : '') + '</span></div>';
+    arr.forEach(i => {
+      const cls = 'row' + (i.w ? ' wrong' : i.u ? ' undone' : '') + (i.e ? ' err' : '');
+      let f = '';
+      if (i.w) f += '<span class="f w">✗错</span>';
+      if (i.u) f += '<span class="f u">○新</span>';
+      if (i.e) f += '<span class="f e">⚠</span>';
+      h += '<div class="' + cls + '" data-id="' + esc(i.id) + '" title="' + esc(i.q) + '">' +
+           '<span class="ans' + (i.m ? ' multi' : '') + '">' + esc(i.a) + '</span>' +
+           '<span class="flags">' + f + '</span>' +
+           '<span class="q">' + esc(i.q) + '</span>' +
+           '<span class="b">' + esc(i.b) + '</span></div>';
+    });
+    h += '</section>';
+  });
+  document.getElementById('list').innerHTML = h || '<div class="empty">该筛选下没有题目。</div>';
+  document.getElementById('hits').textContent = '共 ' + view.length + ' 条';
+}
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => {
+  document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+  c.classList.add('on'); filter = c.dataset.f; render(); scrollTo(0, 0);
+});
+let cur = -1;
+function open(idx){
+  cur = idx; const i = view[idx]; if (!i) return;
+  document.getElementById('m-ans').textContent = i.a;
+  document.getElementById('m-tag').textContent = i.t.join(' / ') + ' · ' + (i.m ? '多选' : '单选');
+  document.getElementById('m-flag').innerHTML =
+    (i.w ? '<span class="f w">✗ 你做错过</span>' : '') +
+    (i.u ? '<span class="f u">○ 未做过</span>' : '') +
+    (i.e ? '<span class="f e">⚠ 解析有勘误</span>' : '');
+  document.getElementById('m-q').textContent = i.q;
+  document.getElementById('m-opts').innerHTML = Object.keys(i.o).map(k =>
+    '<div class="m-opt' + (i.a.indexOf(k) >= 0 ? ' ok' : '') + '"><span class="m-let">' + k +
+    '</span><span>' + esc(i.o[k]) + '</span></div>').join('');
+  const a = document.getElementById('m-a');
+  a.textContent = i.x || '（这道题没写解析）'; a.className = 'm-a' + (i.e ? ' warn' : '');
+  document.getElementById('m-pos').textContent = (idx + 1) + ' / ' + view.length;
+  document.getElementById('m-prev').disabled = idx <= 0;
+  document.getElementById('m-next').disabled = idx >= view.length - 1;
+  document.getElementById('modal').hidden = false;
+  document.querySelector('.m-card').scrollTop = 0;
+}
+document.getElementById('list').onclick = e => {
+  const r = e.target.closest('.row'); if (!r) return;
+  open(view.findIndex(i => String(i.id) === r.dataset.id));
+};
+const close = () => { document.getElementById('modal').hidden = true; };
+document.getElementById('m-close').onclick = close;
+document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') close(); };
+document.getElementById('m-prev').onclick = () => open(cur - 1);
+document.getElementById('m-next').onclick = () => open(cur + 1);
+document.onkeydown = e => {
+  if (document.getElementById('modal').hidden) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft' && cur > 0) open(cur - 1);
+  if (e.key === 'ArrowRight' && cur < view.length - 1) open(cur + 1);
+};
+render();
+</script></body></html>

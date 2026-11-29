@@ -14,6 +14,8 @@
 | `01-Protocols-APIs/` | 网络协议与编程接口笔记 |
 | `02-RFC-files/` | RFC 原文归档 |
 | `03-Ansible/` | Ansible 自动化运维笔记与 RHCE 练习题 |
+| `04-Cloud/` | 云网络相关内容 |
+| `05-Topics/` | 各类网络专题研究 |
 | `80-Ideas/` | 临时点子与项目灵感收集 |
 | `98-Notebook-Images/` | 笔记引用的图片资源 |
 

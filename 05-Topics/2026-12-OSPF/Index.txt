@@ -1,0 +1,62 @@
+RFC 2328: STD 54: OSPF Version 2
+
+This RFC was updated, see
+RFC 5709 OSPFv2 HMAC-SHA Cryptographic Authentication
+RFC 6549 OSPFv2 Multi-Instance Extensions
+RFC 6845 OSPF Hybrid Broadcast and Point-to-Multipoint Interface Type
+RFC 6860 Hiding Transit-Only Networks in OSPF
+RFC 7474 Security Extension for OSPFv2 When Using Manual Key Management
+RFC 8042 OSPF Two-Part Metric
+RFC 9355 OSPF Bidirectional Forwarding Detection (BFD) Strict-Mode
+RFC 9454 Update to OSPF Terminology
+
+-------------------------------------------------------------------------------------
+
+RFC 5340: OSPF for IPv6
+
+This RFC was updated, see
+*RFC 6845 OSPF Hybrid Broadcast and Point-to-Multipoint Interface Type
+*RFC 6860 Hiding Transit-Only Networks in OSPF
+RFC 7503 OSPFv3 Autoconfiguration
+RFC 8362 OSPFv3 Link State Advertisement (LSA) Extensibility
+*RFC 9454 Update to OSPF Terminology
+
+*为v2、v3版本都有的更新点。
+--------------------------------------------------------------------------------------
+
+第一步：地基（两本核心，占全书 70% 厚度）
+RFC 2328（244 页）
+OSPFv2 的一切：邻接建立、LSA 类型、SPF 计算、区域设计都在这本里。其余 11 本全是它的增量，不先啃透这本后面都是空中楼阁。
+
+RFC 5340（94 页）
+OSPFv3 核心。机制和 v2 基本相同，对照着读差异：LSA 泛洪范围、Instance ID、拓扑/地址分离、邻居不依赖接口 IPv6 地址等。
+
+第二步：先花 5 页校准术语
+RFC 9454
+2024 年官方术语更新（如 master/slave → initiator/responder）。先扫一遍，后面读老 RFC 时遇到旧词知道对应新词，防止混淆。它同时作用于 v2 和 v3。
+
+第三步：OSPFv2 增强（按主题连着读）
+RFC 5709 + RFC 7474
+一起读，都是认证主题：5709 定义 HMAC-SHA 认证框架，7474 是手动密钥管理的安全补充。实际工程配 OSPF 认证时必读。
+
+RFC 6549
+多实例扩展，VPN/VRF 场景下一接口跑多个 OSPF 实例。
+
+RFC 6845
+新增 hybrid broadcast/P2MP 接口类型（v2/v3 通用，Index 里标 * 的）。
+
+RFC 6860
+隐藏 transit-only 网络，缩减 LSA 数量的优化（同样 v2/v3 通用）。
+
+RFC 8042
+两段度量，篇幅小（9 页），放这消化。
+
+第四步：OSPFv3 更新 + 收尾
+RFC 8362（33 页）
+OSPFv3 LSA 格式大改（新式 LSA、Prefix LSA），现代 OSPFv3 实现都按这本走，是 v3 路线里最重要的一本更新。
+
+RFC 7503
+OSPFv3 自动配置（自动派生 Router-ID 等），紧跟 8362 之后。
+
+RFC 9355
+BFD Strict-Mode，最后读。内容独立不影响主线，但建议先有 RFC 5880/5881 的 BFD 基础概念。
